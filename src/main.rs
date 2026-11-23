@@ -97,18 +97,23 @@ fn map_key_name(name: &str) -> Option<Key> {
         "WINDOWS" | "RWINDOWS" | "GUI" | "COMMAND" | "RCOMMAND" => Some(Key::Meta),
         "ESC" | "ESCAPE" => Some(Key::Escape),
         "ENTER" => Some(Key::Return),
+        "INSERT" => Some(Key::Insert),
 
         "SPACE" => Some(Key::Space),
         "BACKSPACE" => Some(Key::Backspace),
         "TAB" => Some(Key::Tab),
         "DELETE" => Some(Key::Delete),
 
-        "DOWN" => Some(Key::DownArrow),
-        "RIGHT"=>Some(Key::RightArrow),
-        "UP"=>Some(Key::UpArrow),
-        "LEFT"=>Some(Key::LeftArrow),
+        "DOWN" | "DOWNARROW" => Some(Key::DownArrow),
+        "RIGHT" | "RIGHTARROW" =>Some(Key::RightArrow),
+        "UP"| "UPARROW"=>Some(Key::UpArrow),
+        "LEFT"| "LEFTARROW"=>Some(Key::LeftArrow),
 
         "NUMLOCK"=>Some(Key::Numlock),
+        "PAGEUP"=>Some(Key::PageUp),
+        "PAGEDOWN"=>Some(Key::PageDown),
+        "HOME"=>Some(Key::Home),
+        "END"=>Some(Key::End),
         "KP_0"=>Some(Key::Numpad0),
         "KP_1"=>Some(Key::Numpad1),
         "KP_2"=>Some(Key::Numpad2),
@@ -217,6 +222,7 @@ fn type_ducky_char(enigo: &mut Enigo, ch: char) {
     let _ = enigo.key(Key::Shift, Direction::Release);
     thread::sleep(Duration::from_millis(15));
 }
+
 
 fn type_ducky_string(enigo: &mut Enigo, s: &str, stop: &AtomicBool) -> bool {
     for ch in s.chars() {
